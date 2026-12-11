@@ -1,21 +1,21 @@
 # Séance d'observation n°1
 
 > Notes simples de la séance où un ami artiste a utilisé NkRef pour préparer une planche de références.
-> Rien n'est inventé : tout vient de ce que Thierry a vu et noté. Ce qui n'a pas été noté reste entre `< >`.
+> Rien n'est inventé : tout vient de ce qu'Osiris a vu et noté. Ce qui n'a pas été noté reste entre `< >`.
 
 ## En bref
 
 | Point | Ce qu'on a noté |
 | --- | --- |
 | Date | 10 décembre 2026 |
-| Qui | un ami de Thierry, `<prénom>`, hors de la classe |
+| Qui | un ami d'Osiris, Brandon (3e année de cinéma d'animation à Polytechnique : dessin, animation, illustration), hors de la classe |
 | Ce qu'il faisait | préparer une planche de références dans NkRef |
 | Accord pour la vidéo | **oui** : il accepte que l'enregistrement de son écran serve dans la vidéo du projet |
 | Durée totale | **35 min** |
 | Nombre d'images | **5** |
 | D'où viennent ses images | **Pinterest**. Il ne sait pas d'où elles viennent avant ça (qui les a faites, site d'origine) |
 | Formats des images | **PNG et JPG : acceptés**. **WebP : tous refusés** par NkRef, il a dû changer de planche. Nombre de `.webp` refusés : `<à vérifier sur l'enregistrement>` |
-| Machine et version de NkRef | `<processeur, mémoire, système, Debug/Release, commit>` |
+| Machine et version de NkRef | Dell XPS 15 9570, Intel Core i5-8300H, 16 Go de RAM, GTX 1050, Windows 64 bits ; NkRef en Debug au commit `f4828e3` |
 
 ## Ce qu'on a vu
 

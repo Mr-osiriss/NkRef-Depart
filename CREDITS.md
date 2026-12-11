@@ -13,7 +13,7 @@ Outil : Claude (Anthropic), assistant de conversation.
 
 | Date | Fichier ou partie | Ce que l'outil a produit | Ce que l'équipe a fait ensuite |
 | --- | --- | --- | --- |
-| 2026-12-07 | `EQUIPE.md`, `DECISIONS.md`, `docs/MANQUES.md`, `CREDITS.md` | les squelettes (titres, tableaux vides, questions à se poser) | `<rempli par Thierry : l'artiste, les mesures, les choix>` |
-| 2026-12-07 | diagnostic WebP | lecture de `NkImage.cpp` et `NkWebPCodec.cpp`, et un petit programme d'essai | `<refait et vérifié par Thierry sur sa machine, le …>` |
-| 2026-12-07 | `tests/moteur/test_webp_detection.cpp` | le programme d'essai (trois passes : chargement, détection, décodeur) | `<relu, compris, branché dans tests/lancer_tests.sh par Thierry>` |
+| 2026-12-07 | `EQUIPE.md`, `DECISIONS.md`, `docs/MANQUES.md`, `CREDITS.md` | les squelettes (titres, tableaux vides, questions à se poser) | `<rempli par Osiris : l'artiste, les mesures, les choix>` |
+| 2026-12-07 | diagnostic WebP | lecture de `NkImage.cpp` et `NkWebPCodec.cpp`, et un petit programme d'essai | `<refait et vérifié par Osiris sur sa machine, le …>` |
+| 2026-12-07 | `tests/moteur/test_webp_detection.cpp` | le programme d'essai (trois passes : chargement, détection, décodeur) | `<relu, compris, branché dans tests/lancer_tests.sh par Osiris>` |
 | 2026-12-07 | `tests/moteur/*.webp` | deux images 16×16 fabriquées avec Pillow 13 / libwebp 1.6.0 | — |

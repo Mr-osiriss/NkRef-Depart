@@ -5,21 +5,21 @@ Kit : NKCanvasReseau 1.0.1, NKCode 1.7.1
 
 | Membre | Matricule | Compte GitHub | Rôle dans le dépôt |
 | --- | --- | --- | --- |
-| Thierry De NGANGOUM | `<matricule>` | Mr-osiriss | propriétaire de la fourche |
+| GANGOUM JULES OSIRIS | 24P1048 | Mr-osiriss | propriétaire de la fourche |
 | `<nom du binôme>` | `<matricule>` | `<compte>` | collaborateur |
 
 ## L'artiste
 
-`<prénom, ce qu'il ou elle dessine / peint / conçoit>`. Détail de la séance dans `docs/MANQUES.md`.
+Brandon, étudiant en 3e année de cinéma d'animation à Polytechnique : dessin, animation et illustration.. Détail de la séance dans `docs/MANQUES.md`.
 
 ## Les manques et leur responsable
 
-Arrêtés le `<date>`. Le rang vient du classement de `docs/MANQUES.md`.
+Arrêtés le 12 décembre 2026. Le rang vient du classement de `docs/MANQUES.md`.
 
 | Rang | Manque | Responsable | Branche | Test qui échoue avant |
 | --- | --- | --- | --- | --- |
-| `<n>` | La fiche d'origine de chaque image (source ou « collée », auteur, date, licence), gardée dans le fichier de la planche | Thierry | `thierry/fiche-origine` | `tests/test_fiche_origine.sh` |
-| `<n>` | Les images WebP refusées par NkRef | Thierry | `thierry/webp` | `tests/moteur/test_webp_detection` |
+| 1 | La fiche d'origine de chaque image (source ou « collée », auteur, date, licence), gardée dans le fichier de la planche | Osiris | `osiris/fiche-origine` | `tests/test_fiche_origine.sh` |
+| 2 | Les images WebP refusées par NkRef | Osiris | `osiris/webp` | `tests/moteur/test_webp_detection` |
 | `<n>` | La liste des crédits de la planche, exportée en fichier texte | `<binôme>` | `<binome>/export-credits` | `tests/test_export_credits.sh` |
 
 ## Comment on travaille

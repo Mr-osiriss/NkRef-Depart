@@ -1,18 +1,18 @@
-# Ce qui manque à NkRef, pour `<prénom de l'artiste>`
+# Ce qui manque à NkRef, pour Brandon
 
 > Rien dans ce fichier n'est inventé : chaque chiffre vient de la séance décrite ci-dessous.
 
 ## L'artiste
 
-- **Qui** : un ami de Thierry, `<prénom>`, `<ce qu'il fait : illustration, peinture, conception…>`, hors de la classe.
+- **Qui** : un ami d'Osiris, Brandon, étudiant en 3e année de cinéma d'animation à Polytechnique : dessin, animation et illustration, hors de la classe.
 - **Son travail du jour** : préparer une planche de références dans NkRef.
 - **Accord** : **oui**, l'enregistrement de son écran peut servir dans la vidéo du projet.
 
 ## La séance d'observation
 
-- **Date, heure, lieu** : 10 décembre 2026, `<heure, lieu>`
+- **Date, heure, lieu** : 10 décembre 2026, 20 h, chez lui, dans son atelier
 - **Durée** : 35 min
-- **Machine** : `<processeur, mémoire, système>`, NkRef construit en `<Debug/Release>` au commit `<hash>`
+- **Machine** : Dell XPS 15 9570, Intel Core i5-8300H 2,30 GHz, 16 Go de RAM, NVIDIA GeForce GTX 1050 (4 Go), Windows 64 bits ; NkRef construit en Debug au commit `f4828e3` (version d'origine)
 - **Ce qu'on lui a demandé** : rien de plus que son travail habituel. On n'aide pas, on note.
 - **Ses images** : 5 images, prises sur Pinterest. Il ne sait pas d'où elles viennent avant Pinterest. Il a essayé des `.webp` : tous ont été refusés par NkRef, et il a dû changer de planche. Les PNG et les JPG passaient bien.
 - **Notes de la séance** : [`SEANCE_OBSERVATION_1.md`](SEANCE_OBSERVATION_1.md)
@@ -41,9 +41,9 @@ Une ligne par moment où l'artiste bute, cherche, contourne ou abandonne.
 
 | Rang | Manque | Ce qui le mesure | Pourquoi ce rang |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | Ne pas savoir d'où vient une image (source, auteur, licence) | près de 10 min pour donner l'auteur d'une image, et la réponse était fausse ; il sait seulement « Pinterest » | c'est le cœur de son besoin : il ne peut ni créditer ni savoir s'il peut réutiliser ses images |
+| 2 | Les images WebP refusées | tous ses `.webp` refusés ; il a dû changer de planche (PNG et JPG acceptés) | il perd des images et du travail, et le WebP est courant sur Pinterest |
+| 3 | Zoomer et centrer l'image | du temps perdu à zoomer et à placer l'image au milieu de l'interface | gênant, mais il arrive quand même à travailler |
 
 ## Ce qu'on n'y met pas, et pourquoi
 
