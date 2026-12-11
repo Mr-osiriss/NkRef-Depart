@@ -42,6 +42,9 @@ namespace nkref {
 			uint32 texH = 0;
 			bool selected = false;
 			NkString sourcePath; ///< vide = collée du presse-papiers (Étape 2 : octets embarqués)
+			// Fiche d'origine (NKRF v2) : qui a fait l'image, et sous quelle licence. Vide = pas encore renseigné.
+			NkString auteur;
+			NkString licence;
 	};
 
 	/// Un TRAIT DE CRAYON posé sur la planche (annotation libre, demande Rihen :

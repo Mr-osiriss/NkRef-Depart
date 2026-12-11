@@ -20,6 +20,8 @@
 //                u32 texW texH        (taille AFFICHÉE, post-réduction)
 //                u32 srcLen + octets  (le fichier image D'ORIGINE, intact ;
 //                                      collage presse-papiers = PNG encodé)
+//                (v2 seulement) la fiche d'origine, 3 textes « u32 longueur + octets » :
+//                source, auteur, licence. Une planche v1 s'ouvre avec des fiches vides.
 //   u32 nStrokes
 //     par trait : u8 r g b a   f32 widthWorld   u32 nPoints + f32 x,y…
 // ============================================================================
@@ -56,6 +58,15 @@ namespace nkref {
 		inline void PutU8(NkVector<uint8> &out, uint8 v) {
 			out.PushBack(v);
 		}
+		// Un texte : sa longueur (u32), puis ses octets, sans le zéro final.
+		inline void PutString(NkVector<uint8> &out, const NkString &s) {
+			const char *c = s.CStr();
+			uint32 n = 0;
+			while (c && c[n])
+				++n;
+			PutU32(out, n);
+			PutBytes(out, c, n);
+		}
 
 		struct Reader {
 				const uint8 *p = nullptr;
@@ -88,6 +99,19 @@ namespace nkref {
 					Get(&v, 1);
 					return v;
 				}
+				// Relit un texte écrit par PutString. Plus de 4096 octets = fichier abîmé, on refuse.
+				NkString Str() {
+					const uint32 len = U32();
+					if (!ok || len > 4096u || at + len > n) {
+						ok = false;
+						return NkString();
+					}
+					NkVector<char> tmp;
+					tmp.Resize(len + 1);
+					Get(tmp.Data(), len);
+					tmp[len] = '\0';
+					return NkString(tmp.Data());
+				}
 		};
 	} // namespace detail
 
@@ -101,7 +125,7 @@ namespace nkref {
 		PutU8(out, 'K');
 		PutU8(out, 'R');
 		PutU8(out, 'F');
-		PutU32(out, 1u); // version
+		PutU32(out, 2u); // version 2 : la fiche d'origine est enregistrée
 		PutF32(out, view.center.x);
 		PutF32(out, view.center.y);
 		PutF32(out, view.zoom);
@@ -128,6 +152,9 @@ namespace nkref {
 			PutU32(out, it.texH);
 			PutU32(out, (uint32)images[i].size);
 			PutBytes(out, images[i].data, images[i].size);
+			PutString(out, it.sourcePath);
+			PutString(out, it.auteur);
+			PutString(out, it.licence);
 		}
 		PutU32(out, (uint32)board.strokes.Size());
 		for (usize s = 0; s < board.strokes.Size(); ++s) {
@@ -163,7 +190,7 @@ namespace nkref {
 		if (!r.ok || m0 != 'N' || m1 != 'K' || m2 != 'R' || m3 != 'F')
 			return false;
 		const uint32 version = r.U32();
-		if (!r.ok || version != 1u)
+		if (!r.ok || (version != 1u && version != 2u)) // v1 : ancienne planche, toujours lue
 			return false;
 		outView.center.x = r.F32();
 		outView.center.y = r.F32();
@@ -194,6 +221,11 @@ namespace nkref {
 				return false;
 			li.src.Resize(len);
 			r.Get(li.src.Data(), len);
+			if (version >= 2u) { // en v1, ces champs n'existent pas : la fiche reste vide
+				li.item.sourcePath = r.Str();
+				li.item.auteur = r.Str();
+				li.item.licence = r.Str();
+			}
 			outItems.PushBack(nkentseu::traits::NkMove(li));
 		}
 		const uint32 nStrokes = r.U32();

@@ -288,6 +288,9 @@ namespace {
 			char savePath[260] = {};
 			int32 openFrame = -1; ///< NK_AGENT_OPEN="n:chemin" : ouvre (même chemin que Ctrl+O)
 			char openPath[260] = {};
+			int32 ficheFrame = -1; ///< NK_AGENT_FICHE="n:auteur:licence" : remplit la fiche de l'image active
+			char ficheAuteur[128] = {};
+			char ficheLicence[64] = {};
 			/// (20/11/2026) NK_AGENT_DEPOT="n:px:py:chemin" : un VRAI evenement de depot (NkDropFileEvent) pose a la frame n
 			/// dans la file d'evenements de la fenetre, comme Windows la remplit : il passe par le MEME traitement que le
 			/// glisser-deposer de la souris (NK_AGENT_DROP, lui, appelle addImageFromFile sans passer par l'evenement).
@@ -432,6 +435,19 @@ namespace {
 					if (c && c[1]) {
 						openFrame = NkRefEntier(v);
 						NkSnprintf(openPath, sizeof(openPath), "%s", c + 1);
+					}
+				}
+				// "n:auteur:licence" : on coupe au 1er et au 2e deux-points.
+				if (const char *v = env::GetEnvVar("NK_AGENT_FICHE")) {
+					const char *c1 = NkRefTrouver(v, ':');
+					const char *c2 = c1 ? NkRefTrouver(c1 + 1, ':') : nullptr;
+					if (c2) {
+						ficheFrame = NkRefEntier(v);
+						const usize la = (usize)(c2 - (c1 + 1));
+						const usize n = la < sizeof(ficheAuteur) - 1 ? la : sizeof(ficheAuteur) - 1;
+						memory::NkMemCopy(ficheAuteur, c1 + 1, n);
+						ficheAuteur[n] = '\0';
+						NkSnprintf(ficheLicence, sizeof(ficheLicence), "%s", c2 + 1);
 					}
 				}
 				if (const char *v = env::GetEnvVar("NK_AGENT_THEME")) {
@@ -1142,6 +1158,11 @@ int nkmain(const NkEntryState &state) {
 		titleCooldown = 0;
 		addRecent(path);
 		NkPrintfSortie("[NkRef] planche ouverte <- %s (%u images)\n", path.CStr(), (unsigned)board.items.Size());
+		for (usize i = 0; i < board.items.Size(); ++i) { // la fiche de chaque image, pour les tests
+			const auto &it = board.items[i];
+			NkPrintfSortie("[NkRef] fiche %u : source=%s auteur=%s licence=%s\n", (unsigned)i,
+						   it.sourcePath.CStr()[0] ? it.sourcePath.CStr() : "collee", it.auteur.CStr(), it.licence.CStr());
+		}
 		return true;
 	};
 
@@ -1551,6 +1572,13 @@ int nkmain(const NkEntryState &state) {
 			saveBoardTo(NkString(agent.savePath)); // même chemin que Ctrl+S
 		if (agent.openFrame > 0 && agentFrame == agent.openFrame)
 			openBoardFrom(NkString(agent.openPath)); // même chemin que Ctrl+O
+		if (agent.ficheFrame > 0 && agentFrame == agent.ficheFrame && !board.items.Empty()) {
+			// L'image active ; si aucune n'est sélectionnée, la dernière posée.
+			const usize i = board.active >= 0 ? (usize)board.active : board.items.Size() - 1;
+			board.items[i].auteur = NkString(agent.ficheAuteur);
+			board.items[i].licence = NkString(agent.ficheLicence);
+			boardDirty = true;
+		}
 		if (agent.depotFrame > 0 && agentFrame == agent.depotFrame) {
 			// (20/11/2026) LE DEPOT : la file d'evenements de la fenetre, comme Windows la remplit (NkWin32DropTarget) ;
 			// l'evenement est lu a la prochaine PollEvent par le traitement de NkDropFileEvent ci-dessus.
