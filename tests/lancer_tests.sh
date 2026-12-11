@@ -4,6 +4,7 @@
 # Il faut avoir construit NkRef avant (jenga build --config Debug).
 
 EXE=./Build/Bin/Debug-Windows/NkRef/NkRef.exe
+WEBP=./Build/Bin/Debug-Windows/TestWebp/TestWebp.exe   # le petit programme de tests/moteur
 IMAGE=tests/donnees/carre_bleu.png        # petite image PNG 64x64, faite pour les tests
 V1=tests/donnees/planche_v1.nkref         # la planche de reference, faite avec la version d'origine
 SORTIE=tests/sortie                       # les fichiers que les tests fabriquent (ignores par git)
@@ -68,6 +69,22 @@ if echo "$sortie" | grep -qF "[NkRef] fiche 0 : source=$IMAGE auteur=Brandon lic
 	ok "la fiche (source, auteur, licence) est retrouvee apres reouverture"
 else
 	rate "la fiche est perdue apres reouverture"
+fi
+
+echo "Test 6 : le moteur lit les images WebP (branche osiris/webp)"
+# On lance le programme de tests/moteur sur les deux .webp ; il rend 0 seulement s'il lit les deux.
+if [ ! -f "$WEBP" ]; then
+	rate "TestWebp.exe introuvable (il se construit avec NkRef, voir NkRef.jenga)"
+else
+	"$WEBP" tests/moteur/rouge_sans_perte.webp tests/moteur/rouge_avec_perte.webp
+	code=$?   # 0 = lus, 1 = refuses par le moteur, 126 ou 127 = le programme n'a meme pas demarre
+	if [ "$code" -eq 0 ]; then
+		ok "les deux WebP sont lus"
+	elif [ "$code" -eq 1 ]; then
+		rate "le moteur refuse encore le WebP (attendu tant que NKImage n'est pas corrige)"
+	else
+		rate "TestWebp.exe ne demarre pas (code $code) : antivirus ? voir Securite Windows"
+	fi
 fi
 
 echo

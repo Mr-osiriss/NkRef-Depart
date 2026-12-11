@@ -51,3 +51,24 @@ with workspace("NkRef"):
             defines(["NDEBUG"])
             optimize("Speed")
             symbols(False)
+
+    # Le test du moteur (tests/moteur) : un petit programme console qui essaie de lire des .webp avec NKImage.
+    # Il se construit en même temps que NkRef ; tests/lancer_tests.sh le lance (test 6).
+    with project("TestWebp"):
+        consoleapp()
+        language("C++")
+        cppdialect("C++17")
+        location("%{wks.location}")
+        files(["tests/moteur/test_webp_detection.cpp"])
+        includedirs(["%{wks.location}/src"])
+        warnings("Default")
+        objdir("%{wks.location}/Build/Obj/%{cfg.buildcfg}-%{cfg.system}/%{prj.name}")
+        targetdir("%{wks.location}/Build/Bin/%{cfg.buildcfg}-%{cfg.system}/%{prj.name}")
+        usenkcanvasreseau()
+
+        with filter("system:Windows"):
+            usetoolchain("clang-mingw")
+            defines(["WIN32_LEAN_AND_MEAN", "_UNICODE", "UNICODE"])
+
+        with filter("system:Linux"):
+            usetoolchain("clang-native")
