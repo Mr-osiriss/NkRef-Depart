@@ -18,8 +18,8 @@ Arrêtés le 12 décembre 2026. Le rang vient du classement de `docs/MANQUES.md`
 
 | Rang | Manque | Responsable | Branche | Test qui échoue avant |
 | --- | --- | --- | --- | --- |
-| 1 | La fiche d'origine de chaque image (source ou « collée », auteur, date, licence), gardée dans le fichier de la planche | Osiris | `osiris/fiche-origine` | `tests/test_fiche_origine.sh` |
-| 2 | Les images WebP refusées par NkRef | Osiris | `osiris/webp` | `tests/moteur/test_webp_detection` |
+| 1 | La fiche d'origine de chaque image (source ou « collée », auteur, date, licence), gardée dans le fichier de la planche | Osiris | `osiris/fiche-origine` | `tests/lancer_tests.sh` (test 5) |
+| 2 | Les images WebP refusées par NkRef | Osiris | `osiris/webp` | `tests/lancer_tests.sh` (test 6) |
 | `<n>` | La liste des crédits de la planche, exportée en fichier texte | `<binôme>` | `<binome>/export-credits` | `tests/test_export_credits.sh` |
 
 ## Comment on travaille
