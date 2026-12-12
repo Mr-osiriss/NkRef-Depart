@@ -6,7 +6,7 @@ Kit : NKCanvasReseau 1.0.1, NKCode 1.7.1
 | Membre | Matricule | Compte GitHub | Rôle dans le dépôt |
 | --- | --- | --- | --- |
 | GANGOUM JULES OSIRIS | 24P1048 | Mr-osiriss | propriétaire de la fourche |
-| `<nom du binôme>` | `<matricule>` | `<compte>` | collaborateur |
+| KAMGAN FOTSING DESMON STELOR | 22P003 | stelorcode | collaborateur |
 
 ## L'artiste
 
@@ -20,7 +20,7 @@ Arrêtés le 12 décembre 2026. Le rang vient du classement de `docs/MANQUES.md`
 | --- | --- | --- | --- | --- |
 | 1 | La fiche d'origine de chaque image (source ou « collée », auteur, date, licence), gardée dans le fichier de la planche | Osiris | `osiris/fiche-origine` | `tests/lancer_tests.sh` (test 5) |
 | 2 | Les images WebP refusées par NkRef | Osiris | `osiris/webp` | `tests/lancer_tests.sh` (test 6) |
-| `<n>` | La liste des crédits de la planche, exportée en fichier texte | `<binôme>` | `<binome>/export-credits` | `tests/test_export_credits.sh` |
+| `<n>` | La liste des crédits de la planche, exportée en fichier texte | Desmon | `desmon/export-credits` | `tests/test_export_credits.sh` |
 
 ## Comment on travaille
 
