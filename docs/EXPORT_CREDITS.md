@@ -37,3 +37,6 @@ Ensuite je lance l'export texte et j'ouvre le fichier genere pour verifier trois
 - toutes les images de la planche sont bien listees ;
 - les chemins, auteurs, dates et licences correspondent exactement a ce qui a ete saisi ;
 - les champs vides affichent bien `non renseigne` ou `manquante`.
+## Ce que represente le champ Date
+Le champ `Date` correspond au jour ou l'image a ete ajoutee sur la planche.
+J'ai choisi cette date plutot que celle de creation du fichier ou de prise de vue parce que le travail porte sur la planche elle-meme : cela aide l'illustrateur a suivre quand chaque element a ete integre a sa composition et a verifier ce qui a ete ajoute recemment. Si cette date n'est pas connue ou absente, l'export affiche `Date : non renseignee`.
