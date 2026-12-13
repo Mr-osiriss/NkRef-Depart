@@ -19,3 +19,4 @@ Outil : Claude (Anthropic), assistant de conversation.
 | 2026-12-07 | `tests/moteur/*.webp` | deux images 16×16 fabriquées avec Pillow 13 / libwebp 1.6.0 | — |
 | 2026-12-11 | `tests/lancer_tests.sh`, `tests/donnees/carre_bleu.png`, `.gitignore` | le script des 4 tests et une image PNG de test | lancé, relu et compris par Osiris le 2026-12-11 |
 | 2026-12-12 | src/NkRef (NkRefBoard.h, NkRefFile.h, main.cpp) : fiche origine v2 | champs auteur/licence, format v2, crochet NK_AGENT_FICHE | construit, testé et expliqué par Osiris |
+Brouillon et mise en forme de docs/EXPORT_CREDITS.md : aide d'un assistant IA (Gemini), relu et adapté par KAMGAN FOTSING DESMON STELOR
