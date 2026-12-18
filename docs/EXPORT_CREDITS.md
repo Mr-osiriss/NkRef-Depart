@@ -25,6 +25,8 @@ Source : C:/Users/Artiste/Refs/marche-central.webp
 Auteur : Paul Mvondo
 Date : 09/12/2026
 Licence : Domaine public
+Si l'auteur n'est pas rempli sur une image, le fichier écrit : `Auteur : non renseignee`.
+Si la licence n'est pas remplie, le fichier écrit : `Licence : non renseignee`.
 
 ## Quand l'auteur ou la licence manque
 Si l'auteur n'est pas rempli sur une image, le fichier ecrit : `Auteur : non renseigne`.
@@ -33,10 +35,18 @@ Le but est de ne rien inventer et de montrer clairement ce qu'il reste a complet
 
 ## Comment je vais verifier que l'export est juste
 Je vais creer une planche test avec 3 images : une image prise depuis un dossier, une image collee directement, et une image ou je laisse l'auteur ou la licence vide.
-Ensuite je lance l'export texte et j'ouvre le fichier genere pour verifier trois choses :
+- les champs vides affichent bien `non renseignee`.
+-
+- Ensuite je lance l'export texte et j'ouvre le fichier genere pour verifier trois choses :
 - toutes les images de la planche sont bien listees ;
 - les chemins, auteurs, dates et licences correspondent exactement a ce qui a ete saisi ;
-- les champs vides affichent bien `non renseigne` ou `manquante`.
+J'ai choisi cette date plutôt que celle du fichier d'origine afin de refléter l'historique réel de la planche.
+
+## Statut technique (S3)
+- Spécification rédigée sur mobile ; la compilation Jenga, l'ajout du test d'export (1 image -> 4 lignes) et la vérification `./tests/lancer_tests.sh` restent à exécuter sur ordinateur.
+- Implémentation prévue avec les types du moteur (`NkString`, `NkVector`, sans `std`).
+-
+- - les champs vides affichent bien `non renseigne` ou `manquante`.
 ## Ce que represente le champ Date
 Le champ `Date` correspond au jour ou l'image a ete ajoutee sur la planche.
 J'ai choisi cette date plutot que celle de creation du fichier ou de prise de vue parce que le travail porte sur la planche elle-meme : cela aide l'illustrateur a suivre quand chaque element a ete integre a sa composition et a verifier ce qui a ete ajoute recemment. Si cette date n'est pas connue ou absente, l'export affiche `Date : non renseignee`.
