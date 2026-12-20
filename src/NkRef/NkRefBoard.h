@@ -45,6 +45,7 @@ namespace nkref {
 			// Fiche d'origine (NKRF v2) : qui a fait l'image, et sous quelle licence. Vide = pas encore renseigné.
 			NkString auteur;
 			NkString licence;
+			NkString date;    // texte libre : « 2019 » ou « 2019-03-14 », vide = inconnue
 	};
 
 	/// Un TRAIT DE CRAYON posé sur la planche (annotation libre, demande Rihen :

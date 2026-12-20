@@ -291,6 +291,7 @@ namespace {
 			int32 ficheFrame = -1; ///< NK_AGENT_FICHE="n:auteur:licence" : remplit la fiche de l'image active
 			char ficheAuteur[128] = {};
 			char ficheLicence[64] = {};
+			char ficheDate[32] = {};
 			/// (20/11/2026) NK_AGENT_DEPOT="n:px:py:chemin" : un VRAI evenement de depot (NkDropFileEvent) pose a la frame n
 			/// dans la file d'evenements de la fenetre, comme Windows la remplit : il passe par le MEME traitement que le
 			/// glisser-deposer de la souris (NK_AGENT_DROP, lui, appelle addImageFromFile sans passer par l'evenement).
@@ -447,7 +448,16 @@ namespace {
 						const usize n = la < sizeof(ficheAuteur) - 1 ? la : sizeof(ficheAuteur) - 1;
 						memory::NkMemCopy(ficheAuteur, c1 + 1, n);
 						ficheAuteur[n] = '\0';
-						NkSnprintf(ficheLicence, sizeof(ficheLicence), "%s", c2 + 1);
+												const char *c3 = NkRefTrouver(c2 + 1, ':'); // 3e deux-points : la date suit (facultative)
+						if (c3) {
+							const usize ll = (usize)(c3 - (c2 + 1));
+							const usize m = ll < sizeof(ficheLicence) - 1 ? ll : sizeof(ficheLicence) - 1;
+							memory::NkMemCopy(ficheLicence, c2 + 1, m);
+							ficheLicence[m] = '\0';
+							NkSnprintf(ficheDate, sizeof(ficheDate), "%s", c3 + 1);
+						} else {
+							NkSnprintf(ficheLicence, sizeof(ficheLicence), "%s", c2 + 1);
+						}
 					}
 				}
 				if (const char *v = env::GetEnvVar("NK_AGENT_THEME")) {
@@ -1160,8 +1170,8 @@ int nkmain(const NkEntryState &state) {
 		NkPrintfSortie("[NkRef] planche ouverte <- %s (%u images)\n", path.CStr(), (unsigned)board.items.Size());
 		for (usize i = 0; i < board.items.Size(); ++i) { // la fiche de chaque image, pour les tests
 			const auto &it = board.items[i];
-			NkPrintfSortie("[NkRef] fiche %u : source=%s auteur=%s licence=%s\n", (unsigned)i,
-						   it.sourcePath.CStr()[0] ? it.sourcePath.CStr() : "collee", it.auteur.CStr(), it.licence.CStr());
+			NkPrintfSortie("[NkRef] fiche %u : source=%s auteur=%s licence=%s date=%s\n", (unsigned)i,
+						   it.sourcePath.CStr()[0] ? it.sourcePath.CStr() : "collee", it.auteur.CStr(), it.licence.CStr(), it.date.CStr());
 		}
 		return true;
 	};
@@ -1577,6 +1587,7 @@ int nkmain(const NkEntryState &state) {
 			const usize i = board.active >= 0 ? (usize)board.active : board.items.Size() - 1;
 			board.items[i].auteur = NkString(agent.ficheAuteur);
 			board.items[i].licence = NkString(agent.ficheLicence);
+			board.items[i].date = NkString(agent.ficheDate);
 			boardDirty = true;
 		}
 		if (agent.depotFrame > 0 && agentFrame == agent.depotFrame) {

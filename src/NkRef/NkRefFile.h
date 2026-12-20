@@ -21,7 +21,7 @@
 //                u32 srcLen + octets  (le fichier image D'ORIGINE, intact ;
 //                                      collage presse-papiers = PNG encodé)
 //                (v2 seulement) la fiche d'origine, 3 textes « u32 longueur + octets » :
-//                source, auteur, licence. Une planche v1 s'ouvre avec des fiches vides.
+//               source, auteur, licence, date. Une planche v1 s'ouvre avec des fiches vides.
 //   u32 nStrokes
 //     par trait : u8 r g b a   f32 widthWorld   u32 nPoints + f32 x,y…
 // ============================================================================
@@ -155,6 +155,7 @@ namespace nkref {
 			PutString(out, it.sourcePath);
 			PutString(out, it.auteur);
 			PutString(out, it.licence);
+			PutString(out, it.date);
 		}
 		PutU32(out, (uint32)board.strokes.Size());
 		for (usize s = 0; s < board.strokes.Size(); ++s) {
@@ -225,6 +226,7 @@ namespace nkref {
 				li.item.sourcePath = r.Str();
 				li.item.auteur = r.Str();
 				li.item.licence = r.Str();
+				li.item.date = r.Str();
 			}
 			outItems.PushBack(nkentseu::traits::NkMove(li));
 		}
