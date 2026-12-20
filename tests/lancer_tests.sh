@@ -61,10 +61,10 @@ fi
 
 echo "Test 5 : la fiche d'origine survit a l'enregistrement (branche osiris/fiche-origine)"
 # NK_AGENT_FICHE="image:auteur:licence" remplit la fiche de l'image active.
-nkref NK_AGENT_DROP="5:200:200:$IMAGE" NK_AGENT_FICHE="10:Brandon:CC-BY" \
+nkref NK_AGENT_DROP="5:200:200:$IMAGE" NK_AGENT_FICHE="10:Brandon:CC-BY:2019-03-14" \
 	NK_AGENT_SAVEAS="20:$SORTIE/c.nkref" NK_AGENT_EXIT=30 > /dev/null
 sortie=$(nkref NK_AGENT_OPEN="5:$SORTIE/c.nkref" NK_AGENT_EXIT=15)
-if echo "$sortie" | grep -qF "[NkRef] fiche 0 : source=$IMAGE auteur=Brandon licence=CC-BY"; then
+if echo "$sortie" | grep -qF "[NkRef] fiche 0 : source=$IMAGE auteur=Brandon licence=CC-BY date=2019-03-14"; then
 	ok "la fiche (source, auteur, licence) est retrouvee apres reouverture"
 else
 	rate "la fiche est perdue apres reouverture"
