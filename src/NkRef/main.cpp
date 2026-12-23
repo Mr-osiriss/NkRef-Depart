@@ -1243,11 +1243,31 @@ int nkmain(const NkEntryState &state) {
 		const math::NkVec2f vp{(float32)szNow.x, (float32)szNow.y};
 
 		// ── Événements ──────────────────────────────────────────────────────
+				// Fiche d'origine : les touches d'édition vont aussi au panneau (champs de texte).
+		auto toucheGui = [&](NkKey k, bool enfoncee) {
+			switch (k) {
+				case NkKey::NK_LEFT: gui.input.SetKey(nkgui::NkGuiKey::Left, enfoncee); break;
+				case NkKey::NK_RIGHT: gui.input.SetKey(nkgui::NkGuiKey::Right, enfoncee); break;
+				case NkKey::NK_HOME: gui.input.SetKey(nkgui::NkGuiKey::Home, enfoncee); break;
+				case NkKey::NK_END: gui.input.SetKey(nkgui::NkGuiKey::End, enfoncee); break;
+				case NkKey::NK_BACK: gui.input.SetKey(nkgui::NkGuiKey::Backspace, enfoncee); break;
+				case NkKey::NK_DELETE: gui.input.SetKey(nkgui::NkGuiKey::Delete, enfoncee); break;
+				case NkKey::NK_ENTER: gui.input.SetKey(nkgui::NkGuiKey::Enter, enfoncee); break;
+				case NkKey::NK_ESCAPE: gui.input.SetKey(nkgui::NkGuiKey::Escape, enfoncee); break;
+				default: break;
+			}
+		};
 		while (NkEvent *ev = events.PollEvent()) {
 			if (ev->Is<NkWindowCloseEvent>()) {
 				demandeFermeture = true;
 				break;
+				
 			}
+		
+			if (auto *ti = ev->As<NkTextInputEvent>())
+				gui.input.PushChar(ti->GetCodepoint()); // chaque lettre tapée
+			if (auto *kr = ev->As<NkKeyReleaseEvent>())
+				toucheGui(kr->GetKey(), false);
 
 			if (auto *mw = ev->As<NkMouseWheelVerticalEvent>()) {
 				const float32 wx = (float32)mw->GetX(), wy = (float32)mw->GetY();
@@ -1536,7 +1556,7 @@ int nkmain(const NkEntryState &state) {
 			break;
 
 		// Début (Home) = revenir à l'origine (front montant seulement).
-		const bool homeDown = events.GetInputState().keyboard.IsKeyPressed(NkKey::NK_HOME);
+		const bool homeDown = events.GetInputState().keyboard.IsKeyPressed(NkKey::NK_HOME) && gui.inputId == nkgui::NKGUI_ID_NONE;
 		if (homeDown && !homeWasDown)
 			view.Reset();
 		homeWasDown = homeDown;
