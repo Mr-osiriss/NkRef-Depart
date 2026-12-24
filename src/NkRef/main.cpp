@@ -665,6 +665,22 @@ int nkmain(const NkEntryState &state) {
 		gui.font = guiFontPtr.Get();
 		guiBackend.UploadFontGray8(guiFontPtr->TexId(), guiFontPtr->pixels, guiFontPtr->atlasW, guiFontPtr->atlasH);
 	}
+		// Fiche d'origine saisie dans le panneau : le texte en cours d'écriture, et l'image à qui il appartient.
+	char saisieAuteur[128] = {};
+	char saisieLicence[64] = {};
+	char saisieDate[32] = {};
+	int32 ficheImage = -1; // -1 = aucun texte chargé
+	// Recopie le texte du champ dans la fiche s'il a changé ; rend vrai s'il a changé.
+	auto recopierSiChange = [](NkString &fiche, const char *champ) -> bool {
+		const char *a = fiche.CStr();
+		usize i = 0;
+		while (a[i] && a[i] == champ[i])
+			++i;
+		if (a[i] == champ[i])
+			return false; // identiques
+		fiche = NkString(champ);
+		return true;
+	};
 	bool panelOpen = false;			 // le tiroir ne gâche l'espace QUE s'il est ouvert
 	constexpr float32 kPanelW = 340.0f; // largeur du tiroir (les sliders NKGui ont un label à droite)
 	// Le conflit « glisser le vide » (question de Rihen) tranché par un RÉGLAGE :
@@ -1474,6 +1490,9 @@ int nkmain(const NkEntryState &state) {
 
 			if (auto *kp = ev->As<NkKeyPressEvent>()) {
 				const NkKey k = kp->GetKey();
+								toucheGui(k, true);
+				if (gui.inputId != nkgui::NKGUI_ID_NONE)
+					continue; // un champ de texte a le clavier : pas de raccourci de planche
 				const bool ctrl = kp->GetModifiers().ctrl;
 				if (k == NkKey::NK_DELETE) {
 					removeSelected();
@@ -1715,6 +1734,19 @@ int nkmain(const NkEntryState &state) {
 				if (board.active >= 0 && board.active < (int32)board.items.Size()) {
 					nkref::NkRefItem &it = board.items[(usize)board.active];
 					nkgui::Text(gui, "Image active");
+										// La fiche d'origine : nouvelle image active = on charge ses textes dans les champs.
+					if (ficheImage != board.active) {
+						NkSnprintf(saisieAuteur, sizeof(saisieAuteur), "%s", it.auteur.CStr());
+						NkSnprintf(saisieLicence, sizeof(saisieLicence), "%s", it.licence.CStr());
+						NkSnprintf(saisieDate, sizeof(saisieDate), "%s", it.date.CStr());
+						ficheImage = board.active;
+					}
+					nkgui::InputText(gui, "Auteur", saisieAuteur, (int32)sizeof(saisieAuteur));
+					nkgui::InputText(gui, "Licence", saisieLicence, (int32)sizeof(saisieLicence));
+					nkgui::InputText(gui, "Date", saisieDate, (int32)sizeof(saisieDate));
+					if (recopierSiChange(it.auteur, saisieAuteur) | recopierSiChange(it.licence, saisieLicence) |
+						recopierSiChange(it.date, saisieDate))
+						boardDirty = true; // l'étoile du titre : il y a quelque chose à enregistrer
 					if (nkgui::SliderFloat(gui, "Opacite", it.opacity, 0.05f, 1.0f))
 						boardDirty = true;
 					if (nkgui::Checkbox(gui, "Miroir X (X)", it.mirrorX))
@@ -1725,6 +1757,7 @@ int nkmain(const NkEntryState &state) {
 						removeSelected();
 				} else {
 					nkgui::Text(gui, "(aucune image active)");
+										ficheImage = -1; // plus d'image active : on rechargera la prochaine
 				}
 				if (nkgui::CollapsingHeader(gui, "Gestes")) {
 					nkgui::Text(gui, "Molette : zoom au curseur");
